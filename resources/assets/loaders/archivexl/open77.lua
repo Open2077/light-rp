@@ -8,6 +8,9 @@
 -- official release asset with the fork's ArchiveXL.dll (and OPEN77.md), game-root-relative.
 -- open77.2 (2026-11-14) also fixes a crash when a car is removed while an .app patch (our plate
 -- pack) still merges into its appearance (ArchiveXL.dll+0xF7342 in the Stable crash reports).
+-- open77.3 (2026-12-08) is open77.2 ported to Cyberpunk 2.51 (branch open77/1.28-cyberpunk-2.51):
+-- every earlier build stops a 2.51 game at start ("Failed to find the address for the hash
+-- (1523060616)"). It runs on 2.51 only.
 --
 -- A loader is a shared dependency, not world content: any resource whose assets
 -- need it declares `dependency "archivexl >=1.28.0"` (NCWE worlds for 2.5) and this package
@@ -22,7 +25,7 @@ resource "archivexl"
 version "1.28.0"
 auto_start true
 
-preload_mod "dist/ArchiveXL-1.28.0-open77.2.zip"
+preload_mod "dist/ArchiveXL-1.28.0-open77.3.zip"
 
 server_script "server/main.lua"
 client_script "client/marker.lua"
